@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VADIM DOC — Понятная система действий для родителей при ОРВИ и гриппе</title>
+  <meta name="description" content="Образовательная медицинская платформа Вадима Нурисламова (VADIM DOC): домашняя аптечка, пошаговый гайд при ОРВИ и гриппе, КОМБО и курс для родителей детей от 0 до 18 лет.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VADIM DOC — Ребёнок заболел. Вы точно знаете, что делать дальше?">
+  <meta property="og:description" content="Вместо десятков противоречивых советов — понятная система действий при ОРВИ и гриппе от фельдшера скорой помощи с 17-летним опытом.">
+  <meta property="og:image" content="assets/images/hero-care.jpg">
+  <meta name="theme-color" content="#1A6B4A">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A6B4A'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23D4AF55' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- БЛОК 1. ШАПКА САЙТА -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VADIM DOC — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span class="brand-text">VADIM <span>DOC</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация по разделам">
+        <a href="#how-it-works">Как это работает</a>
+        <a href="#inside">Что внутри</a>
+        <a href="#products">Продукты</a>
+        <a href="#author">Об авторе</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-switch" role="group" aria-label="Выбор валюты">
+          <button type="button" class="curr-btn is-active" data-currency="RUB">₽ RUB</button>
+          <button type="button" class="curr-btn" data-currency="KZT">₸ KZT</button>
+        </div>
+        <a href="#products" class="btn btn-primary btn-sm header-cta">Выбрать продукт</a>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a href="#how-it-works">Как это работает</a>
+        <a href="#inside">Что внутри</a>
+        <a href="#products">Продукты</a>
+        <a href="#author">Об авторе</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <div class="currency-switch currency-switch-full" role="group" aria-label="Валюта">
+          <button type="button" class="curr-btn is-active" data-currency="RUB">₽ Россия (Prodamus)</button>
+          <button type="button" class="curr-btn" data-currency="KZT">₸ Казахстан (Kaspi)</button>
+        </div>
+        <a href="#products" class="btn btn-primary btn-block mobile-cta-link">Выбрать продукт</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- БЛОК 2. ПЕРВЫЙ ЭКРАН -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Образовательная медицинская платформа
+          </div>
+          <h1>Ребёнок заболел. Вы точно знаете, что делать дальше?</h1>
+          <p class="hero-lead">
+            <strong>Врач говорит одно. Интернет — другое. В аптеке предлагают третье.</strong><br>
+            Вместо десятков противоречивых советов — понятная система действий при ОРВИ и гриппе. Что делать, какие средства могут понадобиться, чего делать не нужно и когда необходимо обратиться к врачу.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#selector" class="btn btn-primary btn-lg">
+              Подобрать решение для моей семьи
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#products" class="btn btn-secondary btn-lg">Посмотреть продукты</a>
+          </div>
+
+          <ul class="hero-trust-list">
+            <li>
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <span>Для родителей детей от 0 до 18 лет</span>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="9" y1="15" x2="15" y2="15"/>
+                  <line x1="12" y1="12" x2="12" y2="18"/>
+                </svg>
+              </span>
+              <span>На основе современных медицинских рекомендаций</span>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </span>
+              <span>17 лет практического опыта на скорой помощи</span>
+            </li>
+            <li>
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </span>
+              <span>Электронные материалы всегда под рукой</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="assets/images/hero-care.jpg" alt="Мама даёт лекарство заболевшему ребёнку дома на диване" width="600" height="720">
+            <div class="hero-photo-caption">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              Спокойствие родителя — понятный план без паники
+            </div>
+          </div>
+
+          <div class="hero-phone-preview" aria-label="Интерфейс гайда VADIM DOC на экране смартфона">
+            <div class="phone-notch"></div>
+            <div class="phone-screen-mini">
+              <div class="phone-app-bar">
+                <span class="phone-app-badge">VADIM DOC</span>
+                <span class="phone-app-tag">Гайд ОРВИ</span>
+              </div>
+              <div class="phone-app-title">Что беспокоит сейчас?</div>
+              <div class="phone-app-menu">
+                <a href="#inside" class="phone-menu-item is-highlight" data-jump-guide="temp">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                  </svg>
+                  <span>Температура 38,5+</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#inside" class="phone-menu-item" data-jump-guide="cough">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                  </svg>
+                  <span>Кашель и ночной сон</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+                <a href="#inside" class="phone-menu-item" data-jump-guide="flags">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                  </svg>
+                  <span>Красные флаги (врач)</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </a>
+              </div>
+              <div class="phone-app-note">
+                Родителю не нужно становиться врачом — важно знать следующий шаг
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 3. ИНТЕРАКТИВНЫЙ ПОДБОР ПРОДУКТА -->
+    <section class="section section-alt" id="selector">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Интерактивный подбор</span>
+          <h2>Что вас беспокоит прямо сейчас?</h2>
+          <p class="section-subtitle">
+            Выберите знакомую ситуацию, и мы покажем, какой образовательный материал может быть вам полезен. Без регистрации и сбора данных о ребёнке.
+          </p>
+        </div>
+
+        <div class="selector-layout">
+          <div class="selector-options" role="radiogroup" aria-label="Выберите вашу ситуацию">
+            <button type="button" class="selector-option is-active" data-product="guide" aria-pressed="true">
+              <span class="option-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                </svg>
+              </span>
+              <span class="option-body">
+                <span class="option-title">Ребёнок уже заболел</span>
+                <span class="option-desc">Нужен чёткий порядок действий прямо сейчас: температура, кашель, насморк</span>
+              </span>
+              <span class="option-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="selector-option" data-product="kit" aria-pressed="false">
+              <span class="option-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="18" height="14" rx="2"/>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  <line x1="12" y1="11" x2="12" y2="17"/>
+                  <line x1="9" y1="14" x2="15" y2="14"/>
+                </svg>
+              </span>
+              <span class="option-body">
+                <span class="option-title">Хочу заранее собрать домашнюю аптечку</span>
+                <span class="option-desc">Чтобы не тратить деньги на лишнее и иметь нужные средства под рукой</span>
+              </span>
+              <span class="option-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="selector-option" data-product="combo" aria-pressed="false">
+              <span class="option-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+              </span>
+              <span class="option-body">
+                <span class="option-title">Хочу быть готовым к болезни ребёнка</span>
+                <span class="option-desc">И укомплектовать аптечку, и иметь пошаговый план действий при симптомах</span>
+              </span>
+              <span class="option-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="selector-option" data-product="course" aria-pressed="false">
+              <span class="option-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </span>
+              <span class="option-body">
+                <span class="option-title">Хочу понимать, как правильно помогать ребёнку при ОРВИ</span>
+                <span class="option-desc">Системно разобраться в причинах симптомов, препаратах и безопасности</span>
+              </span>
+              <span class="option-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="selector-result" id="selectorResult" aria-live="polite">
+            <!-- Dynamically populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 4. ЗНАКОМЫЕ СИТУАЦИИ -->
+    <section class="section" id="situations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ЗНАКОМО?</span>
+          <h2>С этим сталкиваются многие родители</h2>
+          <p class="section-subtitle">
+            Нажмите на любую ситуацию, чтобы перейти к материалу, который даёт понятный алгоритм действий.
+          </p>
+        </div>
+
+        <div class="situations-grid">
+          <article class="situation-card" data-open-product="guide" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-fever.jpg" alt="Мама сидит у кровати ребёнка с температурой" loading="lazy">
+              <span class="situation-badge">Температура</span>
+            </div>
+            <div class="situation-body">
+              <h3>Ночью у ребёнка температура 39,5</h3>
+              <p>Дали жаропонижающее, но через несколько часов температура снова поднялась. Что делать дальше?</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> понятный алгоритм действий при температуре</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="situation-card" data-open-product="guide" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-cough.jpg" alt="Ребёнок простужен дома на диване" loading="lazy">
+              <span class="situation-badge">Кашель</span>
+            </div>
+            <div class="situation-body">
+              <h3>Ребёнок кашляет и не может уснуть</h3>
+              <p>Сироп, ингаляция или ничего из этого? Как понять, какая помощь действительно необходима?</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> ориентиры при разных проявлениях кашля</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="situation-card" data-open-product="kit" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-pharmacy.jpg" alt="Таблетница и упаковки препаратов" loading="lazy">
+              <span class="situation-badge">Лекарства</span>
+            </div>
+            <div class="situation-body">
+              <h3>Пришли в аптеку — предложили пять препаратов</h3>
+              <p>Какие из них действительно нужны, а на какие не стоит тратить деньги и перегружать ребёнка?</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> список необходимых средств для домашней аптечки</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="situation-card" data-open-product="course" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-doctors.jpg" alt="Осмотр ребёнка педиатром со стетоскопом" loading="lazy">
+              <span class="situation-badge">Назначения</span>
+            </div>
+            <div class="situation-body">
+              <h3>Два врача — два разных назначения</h3>
+              <p>Один рекомендует антибиотик, другой говорит, что заболевание вирусное. На что ориентироваться?</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> понимание принципов помощи при ОРВИ и гриппе</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="situation-card" data-open-product="guide" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-relapse.jpg" alt="Уставшая девочка в постели с термометром" loading="lazy">
+              <span class="situation-badge">Ухудшение</span>
+            </div>
+            <div class="situation-body">
+              <h3>Ребёнку стало лучше, но температура вернулась</h3>
+              <p>Это нормальное продолжение болезни или уже повод срочно обратиться к врачу?</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> тревожные признаки и границы самостоятельной помощи</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="situation-card" data-open-product="combo" tabindex="0" role="button">
+            <div class="situation-media">
+              <img src="assets/images/sit-kit.jpg" alt="Собранная домашняя аптечка с базовыми средствами" loading="lazy">
+              <span class="situation-badge">Домашняя аптечка</span>
+            </div>
+            <div class="situation-body">
+              <h3>Аптечка полная, а нужного средства нет</h3>
+              <p>В самый неподходящий момент среди ночи приходится снова идти или заказывать в аптеке.</p>
+              <div class="situation-solution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Решение:</strong> заранее подготовленная домашняя аптечка</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5. РЕШЕНИЕ ПРОБЛЕМЫ -->
+    <section class="section section-alt" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Трансформация подхода</span>
+          <h2>Вместо хаоса — понятная система действий</h2>
+        </div>
+
+        <div class="chaos-vs-system">
+          <div class="state-card state-chaos">
+            <div class="state-head">
+              <span class="state-badge state-badge-muted">Без системы</span>
+              <h3>Тревога и поиск ответов в панике</h3>
+            </div>
+            <ul class="state-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Поиск противоречивой информации в интернете</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Противоречивые советы знакомых и форумов</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Лишние покупки в аптеке «на всякий случай»</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Сомнения при каждом новом симптоме</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Непонимание, когда можно наблюдать, а когда нужен врач</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="state-card state-system">
+            <div class="state-head">
+              <span class="state-badge state-badge-primary">С материалами VADIM DOC</span>
+              <h3>Спокойные и последовательные действия</h3>
+            </div>
+            <ul class="state-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Необходимые средства подготовлены заранее</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Понятные ориентиры с первых часов заболевания</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Обоснованный выбор лекарственных средств</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Готовые алгоритмы по конкретным симптомам</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Чёткое понимание тревожных признаков</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="comparison-summary">
+          <p>
+            Вам не нужно становиться врачом, чтобы помогать своему ребёнку. Вам нужно понимать следующий шаг и знать, когда самостоятельные действия должны закончиться.
+          </p>
+          <a href="#inside" class="btn btn-primary">Посмотреть, как это работает</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 6. ДЕМОНСТРАЦИЯ ПРОДУКТОВ ИЗНУТРИ -->
+    <section class="section" id="inside">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Демонстрация продуктов</span>
+          <h2>Посмотрите, что именно вы получите</h2>
+          <p class="section-subtitle">
+            Не просто медицинская информация, а материалы, структурированные по конкретным ситуациям, с которыми сталкиваются родители.
+          </p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Предпросмотр продуктов">
+          <button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-demo="kit">Аптечка</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="guide">Гайд</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="combo">КОМБО</button>
+          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="course">Курс</button>
+        </div>
+
+        <div class="demo-stage" id="demoStage">
+          <!-- Populated dynamically by app.js for crisp tab switching, page flipping, zoom & video demo -->
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 7. КАК ЭТО РАБОТАЕТ -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Простой процесс</span>
+          <h2>Три простых шага — и нужная информация у вас под рукой</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Выберите продукт</h3>
+            <p>Подберите материал, который соответствует потребностям вашей семьи — аптечку, гайд, КОМБО или курс.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Получите доступ</h3>
+            <p>После оплаты в ₽ (Prodamus) или ₸ (Kaspi) материалы сразу приходят на почту или открывается доступ к платформе.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                  <line x1="12" y1="18" x2="12.01" y2="18"/>
+                </svg>
+              </span>
+            </div>
+            <h3>Используйте в нужный момент</h3>
+            <p>Подготовьте аптечку заранее, изучите разделы или откройте нужный алгоритм прямо с телефона при болезни ребёнка.</p>
+          </article>
+        </div>
+
+        <div class="section-cta-center">
+          <a href="#products" class="btn btn-primary btn-lg">Выбрать подходящий продукт</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 8. ПОЛЬЗА НА КАЖДОМ ЭТАПЕ ЗАБОЛЕВАНИЯ -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Дорожная карта</span>
+          <h2>Помощь не только во время болезни, но и до её начала</h2>
+        </div>
+
+        <div class="roadmap-track">
+          <article class="roadmap-step">
+            <div class="roadmap-marker">Этап 1</div>
+            <h3>До заболевания</h3>
+            <p>Подготовьте необходимые средства заранее, чтобы не бежать в аптеку ночью.</p>
+            <button type="button" class="roadmap-link" data-open-product="kit">
+              Продукт: «Аптечка первой помощи»
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </article>
+
+          <article class="roadmap-step">
+            <div class="roadmap-marker">Этап 2</div>
+            <h3>Первые симптомы</h3>
+            <p>Понимайте, с чего начать и за чем наблюдать в первые часы ОРВИ.</p>
+            <button type="button" class="roadmap-link" data-open-product="guide">
+              Продукт: «ОРВИ и грипп — пошаговый план»
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </article>
+
+          <article class="roadmap-step is-combo">
+            <div class="roadmap-marker">Этап 3</div>
+            <h3>Во время болезни</h3>
+            <p>Используйте заранее подготовленную аптечку и ориентируйтесь в последовательности действий.</p>
+            <button type="button" class="roadmap-link" data-open-product="combo">
+              Продукт: КОМБО
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </article>
+
+          <article class="roadmap-step">
+            <div class="roadmap-marker">Этап 4</div>
+            <h3>Подготовка на будущее</h3>
+            <p>Разберитесь в причинах симптомов, принципах помощи и распространённых ошибках.</p>
+            <button type="button" class="roadmap-link" data-open-product="course">
+              Продукт: курс «Простуда под контролем»
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 9. ДОВЕРИЕ И ЭКСПЕРТНОСТЬ -->
+    <section class="section section-alt" id="author">
+      <div class="container">
+        <div class="author-grid">
+          <div class="author-media">
+            <div class="author-photo-card">
+              <img src="assets/images/author-paramedic.jpg" alt="Вадим Нурисламов — фельдшер скорой медицинской помощи" loading="lazy">
+              <div class="author-photo-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>Практикующий фельдшер · 17 лет на скорой</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="author-content">
+            <span class="section-eyebrow">Об авторе платформы</span>
+            <h2>17 лет на скорой медицинской помощи. Опыт, который помогает родителям</h2>
+            <p class="author-bio">
+              <strong>Вадим Нурисламов</strong> — фельдшер, международный инструктор по первой помощи и сердечно-лёгочной реанимации детей и взрослых, основатель образовательной медицинской платформы <strong>VADIM DOC</strong>.
+            </p>
+
+            <div class="author-metrics">
+              <div class="metric-item">
+                <span class="metric-value">17 лет</span>
+                <span class="metric-label">практического опыта на скорой помощи</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">1,7 млн</span>
+                <span class="metric-label">подписчиков в Instagram (@vadim_doc_)</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">ERC / AHA</span>
+                <span class="metric-label">международный инструктор по первой помощи</span>
+              </div>
+            </div>
+
+            <blockquote class="author-quote">
+              <p>«За 17 лет работы на скорой помощи я неоднократно сталкивался с одной и той же ситуацией. Родители хотят помочь своему ребёнку, но огромное количество противоречивой информации мешает им понять, что действительно нужно делать.</p>
+              <p>Именно поэтому я создал систему образовательных материалов, которая помогает разобраться в самых распространённых ситуациях при ОРВИ и гриппе. Моя задача — не заменить вам врача, а помочь понять, что вы можете сделать самостоятельно и когда вашему ребёнку необходима медицинская помощь».</p>
+            </blockquote>
+
+            <div class="trust-pillars">
+              <div class="pillar-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Современные медицинские рекомендации</span>
+              </div>
+              <div class="pillar-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Практический опыт скорой помощи</span>
+              </div>
+              <div class="pillar-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Объяснение понятным простым языком</span>
+              </div>
+              <div class="pillar-card">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Особое внимание безопасности и красным флагам</span>
+              </div>
+            </div>
+
+            <div class="author-sources">
+              <span>Опора на клинические руководства:</span>
+              <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">ВОЗ (WHO)</a>
+              <a href="https://www.pediatr-russia.ru/" target="_blank" rel="noopener noreferrer">Союз педиатров</a>
+              <a href="https://www.aap.org/" target="_blank" rel="noopener noreferrer">AAP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 10. ПРОДУКТОВАЯ ЛИНЕЙКА И СРАВНЕНИЕ -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="products-top-row">
+          <div class="section-header section-header-left">
+            <span class="section-eyebrow">Каталог материалов</span>
+            <h2>Выберите решение, которое необходимо вашей семье</h2>
+            <p class="section-subtitle">
+              Подготовиться заранее, получить готовый порядок действий или системно разобраться в принципах помощи при ОРВИ и гриппе.
+            </p>
+          </div>
+          <div class="products-currency-box">
+            <span class="curr-label">Валюта и способ оплаты:</span>
+            <div class="currency-switch" role="group" aria-label="Валюта каталога">
+              <button type="button" class="curr-btn is-active" data-currency="RUB">₽ Россия (Prodamus)</button>
+              <button type="button" class="curr-btn" data-currency="KZT">₸ Казахстан (Kaspi)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically from PRODUCTS config in app.js -->
+        </div>
+
+        <div class="compare-wrap">
+          <div class="compare-header">
+            <h3>Сравнение всех четырёх продуктов</h3>
+            <p>Чтобы выбрать формат, который подходит именно вашей ситуации</p>
+          </div>
+          <div class="compare-table-scroll">
+            <table class="compare-table" id="compareTable">
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Аптечка первой помощи</th>
+                  <th>Гайд «ОРВИ и грипп»</th>
+                  <th class="col-combo">КОМБО</th>
+                  <th>Курс «Простуда под контролем»</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody">
+                <!-- Populated by app.js to stay synced with selected currency -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 11. ОТЗЫВЫ -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Обратная связь родителей</span>
+          <h2>Что говорят родители, которые уже используют наши материалы</h2>
+        </div>
+
+        <div class="reviews-filter" role="tablist" aria-label="Фильтр отзывов по продуктам">
+          <button type="button" class="filter-btn is-active" data-review-filter="all">Все отзывы</button>
+          <button type="button" class="filter-btn" data-review-filter="kit">Аптечка</button>
+          <button type="button" class="filter-btn" data-review-filter="guide">Гайд</button>
+          <button type="button" class="filter-btn" data-review-filter="combo">КОМБО</button>
+          <button type="button" class="filter-btn" data-review-filter="course">Курс</button>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 12. ЧАСТЫЕ ВОПРОСЫ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Вопросы и ответы</span>
+          <h2>Частые вопросы перед покупкой</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Чем аптечка отличается от гайда?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>«Аптечка первой помощи» отвечает на вопрос <strong>«что купить и хранить дома»</strong>: список необходимых средств, их назначение, возрастные ограничения и частые ошибки выбора. Гайд «ОРВИ и грипп» отвечает на вопрос <strong>«что делать по шагам, когда ребёнок уже заболел»</strong>: алгоритмы по температуре, кашлю, насморку, ингаляциям и красным флагам.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Что лучше приобрести: КОМБО или курс?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Если вам нужна быстрая шпаргалка под рукой — заранее собрать аптечку и открывать нужную страницу при первых симптомах — выбирайте <strong>КОМБО</strong>. Если вы хотите спокойно и глубоко разобраться в физиологии симптомов, действии препаратов и просмотреть видеоуроки с разбором ошибок — выбирайте <strong>курс «Простуда под контролем»</strong>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Зачем покупать материалы, если информация есть в интернете?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>В интернете на один и тот же симптом встречаются десятки взаимоисключающих советов. В момент, когда у ребёнка ночью поднялась температура 39,5, у родителя нет времени фильтровать статьи и форумы. Материалы VADIM DOC — это структурированная выжимка из современных рекомендаций и 17-летнего опыта скорой помощи, готовая к применению за 1 минуту.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Для какого возраста детей подходят материалы?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Материалы охватывают детей от рождения до 18 лет. Везде, где тактика наблюдения, выбор лекарственных форм или красные флаги отличаются для грудничков, дошкольников и подростков, возрастные ограничения и нюансы вынесены отдельно.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Подходят ли материалы взрослым?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Базовые принципы помощи при ОРВИ и гриппе (поддержка микроклимата, питьевой режим, подход к ингаляциям, тревожные признаки) универсальны. Но основная структура и возрастные ориентиры созданы именно для родителей с детьми до 18 лет.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Как я получу доступ после оплаты?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>При оплате картой РФ через Prodamus ссылка на электронные материалы (PDF-гайды или личный кабинет курса) автоматически отправляется на указанный вами e-mail сразу после подтверждения платежа. При оплате через Kaspi (Казахстан) доступ выдаётся сразу после отправки чека в службу поддержки.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>На какой срок предоставляется доступ?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Электронные материалы («Аптечка», «Гайд» и «КОМБО») можно скачать на телефон или компьютер — они остаются с вами навсегда. Доступ к видеоурокам курса «Простуда под контролем» на платформе предоставляется на 12 месяцев (с возможностью скачивания всех чек-листов).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Можно ли пользоваться материалами с телефона?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Да, все гайды, чек-листы и учебная платформа сверстаны с расчётом на чтение с экрана смартфона — крупный шрифт, кликабельное оглавление, удобные таблицы без мелкого текста.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Обновляются ли материалы?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Да, при пересмотре клинических рекомендаций материалы актуализируются. Пользователи с активным доступом получают обновлённые версии без дополнительной оплаты.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Есть ли возможность оплаты в рассрочку?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>На курс «Простуда под контролем» доступна рассрочка без переплат — через банки-партнёры в платёжной форме Prodamus (для РФ) или Kaspi Red / Kaspi Рассрочка (для Казахстана).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Как оплатить из другой страны?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Для России предусмотрена прямая оплата картой РФ и СБП через Prodamus, для Казахстана — удобная оплата через Kaspi. Если вы находитесь в другой стране и оплачиваете картой Visa / Mastercard иностранного банка, в форме оплаты доступна поддержка международных платежей или помощь службы поддержки.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Заменяют ли материалы консультацию врача?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Нет. Материалы носят строго образовательный и информационный характер. Они не заменяют очный осмотр педиатра, диагностику и индивидуальные медицинские назначения. Напротив, отдельный раздел посвящён «красным флагам» — когда самостоятельное наблюдение нужно прекратить и обратиться к врачу или вызвать скорую.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 13. ФИНАЛЬНЫЙ ОФФЕР -->
+    <section class="section final-offer">
+      <div class="container">
+        <div class="final-offer-box">
+          <h2>К следующей простуде лучше подготовиться заранее</h2>
+          <p>
+            Мы не можем сделать так, чтобы наши дети никогда не болели. Но мы можем подготовить необходимые средства, разобраться в основных симптомах, избегать распространённых ошибок и понимать, когда необходимо обратиться за медицинской помощью. Чтобы в момент болезни не искать ответы в панике, а иметь понятный порядок действий.
+          </p>
+          <div class="final-offer-actions">
+            <a href="#selector" class="btn btn-primary btn-lg">Подобрать решение для моей семьи</a>
+            <a href="#products" class="btn btn-secondary btn-lg">Посмотреть все продукты</a>
+          </div>
+          <p class="final-slogan">VADIM DOC — знания, которые помогают родителям действовать увереннее.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ САЙТА -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand brand-footer">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+            <span class="brand-text">VADIM <span>DOC</span></span>
+          </a>
+          <p class="footer-tagline">Образовательная медицинская платформа Вадима Нурисламова для родителей детей от 0 до 18 лет.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com/vadim_doc_" target="_blank" rel="noopener noreferrer" aria-label="Instagram VADIM DOC">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://t.me/vadim_doc_support" target="_blank" rel="noopener noreferrer" aria-label="Telegram поддержка">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Продукты</h4>
+          <ul>
+            <li><a href="#products" data-open-product="kit">Аптечка первой помощи</a></li>
+            <li><a href="#products" data-open-product="guide">Гайд «ОРВИ и грипп»</a></li>
+            <li><a href="#products" data-open-product="combo">КОМБО: Аптечка + Гайд</a></li>
+            <li><a href="#products" data-open-product="course">Курс «Простуда под контролем»</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Поддержка и реквизиты</h4>
+          <ul>
+            <li>Телефон: <a href="tel:+77715161890">+7 (771) 516-18-90</a></li>
+            <li>WhatsApp: <a href="https://wa.me/77715161890" target="_blank" rel="noopener noreferrer">+7 771 516 18 90</a></li>
+            <li>Почта: <a href="mailto:vadim_doc_r@mail.ru">vadim_doc_r@mail.ru</a></li>
+            <li>ИП НУРИСЛАМОВ ВАДИМ РИНАТОВИЧ</li>
+            <li>ИИН / БИН: 850703350242</li>
+            <li>Казахстан, Кокшетау, ул. Ауезова, д. 219А, кв. 12</li>
+            <li>АО «Kaspi Bank» · КБе 19 · БИК CASPKZKA</li>
+            <li>Счёт: KZ12722S000019099411</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Документы</h4>
+          <ul>
+            <li><a href="https://vadimdoc.tilda.ws/oferta" target="_blank" rel="noopener noreferrer">Публичная оферта</a></li>
+            <li><a href="https://vadimdoc.tilda.ws/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></li>
+            <li><a href="https://vadimdoc.tilda.ws/consent" target="_blank" rel="noopener noreferrer">Согласие на обработку данных</a></li>
+            <li><a href="#legal-refund" data-legal="refund">Условия оплаты и возврата</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer">
+        <p><strong>Образовательный характер и медицинский дисклеймер:</strong> Материалы платформы VADIM DOC носят исключительно образовательный и информационный характер, не являются медицинской услугой, не заменяют консультацию врача, диагностику и индивидуальные медицинские назначения. При признаках угрожающего жизни состояния необходимо немедленно обращаться за экстренной медицинской помощью.</p>
+        <p class="footer-copy">© 2026 VADIM DOC. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Фиксированная мобильная кнопка (ТЗ раздел 8) -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar">
+    <a href="#products" class="btn btn-primary btn-block">Выбрать продукт</a>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: СОДЕРЖАНИЕ ПРОДУКТА -->
+  <div class="modal-backdrop" id="detailsModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailsModalTitle">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="detailsModal" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="detailsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: УВЕЛИЧЕНИЕ ИЗОБРАЖЕНИЯ / СТРАНИЦЫ -->
+  <div class="modal-backdrop" id="zoomModal" hidden role="dialog" aria-modal="true" aria-labelledby="zoomModalTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="zoomModal" aria-label="Закрыть просмотр">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="zoomModalBody"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПРЯМАЯ ОПЛАТА (РОССИЯ PRODAMUS / КАЗАХСТАН KASPI) -->
+  <div class="modal-backdrop" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog modal-checkout">
+      <button type="button" class="modal-close" data-close-modal="checkoutModal" aria-label="Закрыть форму оплаты">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
