@@ -4,7 +4,6 @@
   // Единая конфигурация продуктов и цен (легко обновляется заказчиком)
   const PAYMENT_CONFIG = {
     supportTelegram: 'https://t.me/poderzka_03',
-    supportWhatsApp: 'https://wa.me/77715161890',
     supportEmail: 'vadim_doc_r@mail.ru',
     kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
     prodamusPlaceholder: ''
@@ -905,7 +904,6 @@
           ${isKZ ? `
             <div class="checkout-support-links">
               <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в Telegram</a>
-              <a href="${PAYMENT_CONFIG.supportWhatsApp}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в WhatsApp</a>
             </div>
           ` : ''}
         </div>
@@ -989,7 +987,6 @@
             <strong>После оплаты:</strong> отправьте чек в нашу поддержку — мы сразу откроем доступ к материалам на почту <strong>${email}</strong>.
             <div class="checkout-support-links">
               <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в Telegram</a>
-              <a href="${PAYMENT_CONFIG.supportWhatsApp}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в WhatsApp</a>
             </div>
           </div>
           <button type="button" class="btn btn-secondary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
@@ -1025,7 +1022,6 @@
         </div>
         <div class="checkout-support-links">
           <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в Telegram</a>
-          <a href="${PAYMENT_CONFIG.supportWhatsApp}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в WhatsApp</a>
         </div>
         <button type="button" class="btn btn-secondary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
       </div>
