@@ -5,7 +5,12 @@
   const PAYMENT_CONFIG = {
     supportTelegram: 'https://t.me/vadim_doc_support',
     supportWhatsApp: 'https://wa.me/77715161890',
-    supportEmail: 'vadim_doc_r@mail.ru'
+    supportEmail: 'vadim_doc_r@mail.ru',
+    // Общая ссылка Kaspi (для Казахстана)
+    kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
+    // Сюда вставляются реальные платёжные ссылки Prodamus, когда они появятся.
+    // Формат: pay page Prodamus, на которую уходит пользователь после формы.
+    prodamusPlaceholder: ''
   };
 
   const PRODUCTS = {
@@ -24,7 +29,7 @@
       ctaLabel: 'Получить аптечку',
       secondaryLabel: 'Посмотреть содержание',
       prodamusUrl: '#prodamus-kit',
-      kaspiUrl: '#kaspi-kit',
+      kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Комплектация домашней аптечки',
         'Необходимые средства при ОРВИ и гриппе',
@@ -54,7 +59,7 @@
       ctaLabel: 'Получить пошаговый план',
       secondaryLabel: 'Посмотреть содержание',
       prodamusUrl: '#prodamus-guide',
-      kaspiUrl: '#kaspi-guide',
+      kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Первые действия при ОРВИ и гриппе',
         'Алгоритмы при высокой температуре',
@@ -87,7 +92,7 @@
       ctaLabel: 'Получить КОМБО',
       secondaryLabel: 'Что входит в комплект',
       prodamusUrl: '#prodamus-combo',
-      kaspiUrl: '#kaspi-combo',
+      kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Аптечка первой помощи (полная версия)',
         'Гайд «ОРВИ и грипп — пошаговый план действий»',
@@ -117,7 +122,7 @@
       ctaLabel: 'Начать обучение',
       secondaryLabel: 'Посмотреть программу',
       prodamusUrl: '#prodamus-course',
-      kaspiUrl: '#kaspi-course',
+      kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Модуль 1. ОРВИ, грипп и первые симптомы',
         'Модуль 2. Кашель и его разновидности',
@@ -920,7 +925,7 @@
         </button>
 
         <p class="checkout-legal-note">
-          ${SVG.lock} Нажимая кнопку, вы принимаете <a href="https://vadimdoc.tilda.ws/oferta" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;">оферту</a>, <a href="https://vadimdoc.tilda.ws/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;">политику конфиденциальности</a> и <a href="https://vadimdoc.tilda.ws/consent" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700;">согласие на обработку данных</a>.
+          ${SVG.lock} Нажимая кнопку, вы принимаете <a href="https://vadimdoc.tilda.ws/oferta" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">оферту</a>, <a href="https://vadimdoc.tilda.ws/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">политику конфиденциальности</a> и <a href="https://vadimdoc.tilda.ws/consent" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">согласие на обработку данных</a>.
         </p>
       </form>
     `;
@@ -961,31 +966,64 @@
     });
 
     const body = document.getElementById('checkoutModalBody');
-    body.innerHTML = `
-      <div class="checkout-success-box">
-        <div class="success-badge-icon">${SVG.check}</div>
-        <h3>${isKZ ? 'Заказ сформирован для оплаты через Kaspi' : 'Заказ сформирован для оплаты через Prodamus'}</h3>
-        <p>
-          <strong>Продукт:</strong> ${p.name}<br>
-          <strong>К оплате:</strong> ${formatMoney(amount, curr)}<br>
-          <strong>E-mail для доступа:</strong> ${email}
-        </p>
-        ${isKZ ? `
+
+    // KASPI (Казахстан): переводим пользователя на платёжную страницу Kaspi
+    if (isKZ) {
+      body.innerHTML = `
+        <div class="checkout-success-box">
+          <div class="success-badge-icon">${SVG.check}</div>
+          <h3>Переход к оплате в Kaspi</h3>
+          <p>
+            <strong>Продукт:</strong> ${p.name}<br>
+            <strong>К оплате:</strong> ${formatMoney(amount, 'KZT')}<br>
+            <strong>E-mail для доступа:</strong> ${email}
+          </p>
+          <a href="${p.kaspiUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block">
+            Перейти к оплате в Kaspi · ${formatMoney(amount, 'KZT')}
+          </a>
           <div class="pay-note-box is-kaspi" style="text-align:left;">
-            <strong>Инструкция для оплаты через Kaspi:</strong><br>
-            1. Нажмите кнопку оплаты Kaspi (или отсканируйте счёт в приложении Kaspi.kz).<br>
-            2. После оплаты отправьте скриншот/PDF чека в нашу поддержку — мы моментально откроем доступ к материалам.
+            <strong>После оплаты:</strong> отправьте чек в нашу поддержку — мы сразу откроем доступ к материалам на почту <strong>${email}</strong>.
             <div class="checkout-support-links">
               <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в Telegram</a>
               <a href="${PAYMENT_CONFIG.supportWhatsApp}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в WhatsApp</a>
             </div>
           </div>
-        ` : `
-          <div class="pay-note-box" style="text-align:left;">
-            В рабочей сборке на тильде/хостинге эта кнопка мгновенно перенаправляет на платёжную форму <strong>Prodamus</strong> (${p.prodamusUrl}) с автоматической отправкой доступа на <strong>${email}</strong> после оплаты.
-          </div>
-        `}
-        <button type="button" class="btn btn-primary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
+          <button type="button" class="btn btn-secondary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
+        </div>
+      `;
+      return;
+    }
+
+    // PRODAMUS (Россия): если реальная ссылка на оплату подключена —
+    // уходим на платёжную страницу Prodamus, передавая контакт для выдачи доступа.
+    const prodamusLink = p.prodamusUrl && /^https?:\/\//.test(p.prodamusUrl) ? p.prodamusUrl : '';
+    if (prodamusLink) {
+      const url = new URL(prodamusLink);
+      url.searchParams.set('customer_email', email);
+      if (phone) url.searchParams.set('customer_phone', phone);
+      window.location.href = url.toString();
+      return;
+    }
+
+    // Prodamus ещё не подключён — не оставляем пользователя в тупике:
+    // даём прямую связь с поддержкой для выставления счёта вручную.
+    body.innerHTML = `
+      <div class="checkout-success-box">
+        <div class="success-badge-icon">${SVG.check}</div>
+        <h3>Заказ принят</h3>
+        <p>
+          <strong>Продукт:</strong> ${p.name}<br>
+          <strong>К оплате:</strong> ${formatMoney(amount, 'RUB')}<br>
+          <strong>E-mail для доступа:</strong> ${email}
+        </p>
+        <div class="pay-note-box" style="text-align:left;">
+          Онлайн-оплата картами РФ подключается. Чтобы получить доступ прямо сейчас, напишите нам в поддержку — выставим счёт и откроем доступ сразу после оплаты.
+        </div>
+        <div class="checkout-support-links">
+          <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в Telegram</a>
+          <a href="${PAYMENT_CONFIG.supportWhatsApp}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в WhatsApp</a>
+        </div>
+        <button type="button" class="btn btn-secondary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
       </div>
     `;
   }
@@ -1263,3 +1301,4 @@
   bindEvents();
   trackEvent('page_view');
 })();
+
