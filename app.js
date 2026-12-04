@@ -125,7 +125,7 @@
       secondaryLabel: 'Посмотреть программу',
       image: 'assets/images/курс.jpg',
       imageAlt: 'Мини-курс «Кашель: пошаговый план действий»',
-      prodamusUrl: '#prodamus-course',
+      prodamusUrl: 'https://proeducation.kz/itaPRd/',
       kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Модуль 1. ОРВИ, грипп и первые симптомы',
