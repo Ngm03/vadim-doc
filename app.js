@@ -614,9 +614,12 @@
     const order = ['kit', 'guide', 'combo', 'course'];
     grid.innerHTML = order.map((id) => {
       const p = PRODUCTS[id];
-      const price = formatMoney(getPrice(p));
+      const priceRUB = formatMoney(p.priceRUB, 'RUB');
+      const priceKZT = formatMoney(p.priceKZT, 'KZT');
+      const price = `${priceRUB} / ${priceKZT}`;
       const oldPrice = getOldPrice(p);
-      const savings = oldPrice ? formatMoney(oldPrice - getPrice(p)) : null;
+      const oldPriceStr = oldPrice ? `${formatMoney(p.oldPriceRUB, 'RUB')} / ${formatMoney(p.oldPriceKZT, 'KZT')}` : null;
+      const savings = oldPrice ? `${formatMoney(p.oldPriceRUB - p.priceRUB, 'RUB')} / ${formatMoney(p.oldPriceKZT - p.priceKZT, 'KZT')}` : null;
 
       return `
         <article class="product-card ${p.isCombo ? 'is-combo' : ''}" id="product-${p.id}">
@@ -648,7 +651,7 @@
 
           <div class="product-price-block">
             <span class="product-price-now">${price}</span>
-            ${oldPrice ? `<span class="product-price-old">${formatMoney(oldPrice)}</span>` : ''}
+            ${oldPriceStr ? `<span class="product-price-old">${oldPriceStr}</span>` : ''}
             ${savings ? `<span class="product-save-pill">Экономия ${savings}</span>` : ''}
           </div>
 
@@ -898,20 +901,18 @@
 
         <div class="pay-note-box ${isKZ ? 'is-kaspi' : ''}">
           ${isKZ
-            ? `<strong>Для оплаты из Казахстана:</strong> сумма указана в тенге (${formatMoney(p.priceKZT, 'KZT')}). Используйте Kaspi, пожалуйста, не оплачивайте казахстанскими картами через Prodamus. После оплаты на Kaspi отправьте чек в службу поддержки — мы сразу выдадим доступ.`
-            : `<strong>Для оплаты из России:</strong> сумма указана в рублях (${formatMoney(p.priceRUB, 'RUB')}). После нажатия кнопки откроется защищённая форма Prodamus (карта РФ, СБП, SberPay). Доступ придёт автоматически на e-mail.`
+            ? `<strong>Для оплаты из Казахстана:</strong> сумма ${formatMoney(p.priceKZT, 'KZT')}. После оплаты отправьте чек в Telegram — мы выдадим доступ.`
+            : `<strong>Для оплаты из России:</strong> сумма ${formatMoney(p.priceRUB, 'RUB')}. После оплаты доступ придёт в Telegram автоматически.`
           }
-          ${isKZ ? `
-            <div class="checkout-support-links">
-              <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в Telegram</a>
-            </div>
-          ` : ''}
+          <div class="checkout-support-links">
+            <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в Telegram</a>
+          </div>
         </div>
 
         <div class="checkout-fields-row">
           <div class="field-group">
-            <label for="checkoutEmail">Электронная почта (для доступа)</label>
-            <input type="email" id="checkoutEmail" name="email" placeholder="example@mail.ru" required autocomplete="email">
+            <label for="checkoutEmail">Telegram или WhatsApp (для доставки доступа)</label>
+            <input type="text" id="checkoutEmail" name="email" placeholder="@username или +7..." required autocomplete="off">
           </div>
 
           <div class="field-group">
@@ -977,16 +978,15 @@
           <h3>Переход к оплате в Kaspi</h3>
           <p>
             <strong>Продукт:</strong> ${p.name}<br>
-            <strong>К оплате:</strong> ${formatMoney(amount, 'KZT')}<br>
-            <strong>E-mail для доступа:</strong> ${email}
+            <strong>К оплате:</strong> ${formatMoney(amount, 'KZT')}
           </p>
           <a href="${p.kaspiUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block">
             Перейти к оплате в Kaspi · ${formatMoney(amount, 'KZT')}
           </a>
           <div class="pay-note-box is-kaspi" style="text-align:left;">
-            <strong>После оплаты:</strong> отправьте чек в нашу поддержку — мы сразу откроем доступ к материалам на почту <strong>${email}</strong>.
+            После оплаты напишите нам в Telegram — пришлите чек и ваш Telegram или WhatsApp, куда отправить доступ к материалам.
             <div class="checkout-support-links">
-              <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Отправить чек в Telegram</a>
+              <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в Telegram</a>
             </div>
           </div>
           <button type="button" class="btn btn-secondary btn-block" data-close-modal="checkoutModal">Вернуться на сайт</button>
