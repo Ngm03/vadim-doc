@@ -230,15 +230,20 @@
     const container = document.getElementById('selectorResult');
     if (!container) return;
     const p = PRODUCTS[state.selectedSelectorProduct];
-    const nowPrice = formatMoney(getPrice(p));
-    const oldPrice = getOldPrice(p);
+    const nowPrice = `${formatMoney(p.priceRUB, 'RUB')} / ${formatMoney(p.priceKZT, 'KZT')}`;
+    const oldPrice = p.oldPriceRUB ? `${formatMoney(p.oldPriceRUB, 'RUB')} / ${formatMoney(p.oldPriceKZT, 'KZT')}` : null;
 
     container.innerHTML = `
       <div class="result-top">
-        <div class="result-cover ${p.isCombo ? 'is-combo' : ''}">
-          <span class="result-cover-brand">VADIM DOC</span>
-          <span class="result-cover-name">${p.shortName}</span>
-        </div>
+        ${p.image
+          ? `<div class="result-cover ${p.isCombo ? 'is-combo' : ''}" style="overflow:hidden;padding:0;">
+               <img src="${p.image}" alt="${p.imageAlt || p.shortName}" style="width:100%;height:100%;object-fit:contain;display:block;">
+             </div>`
+          : `<div class="result-cover ${p.isCombo ? 'is-combo' : ''}">
+               <span class="result-cover-brand">VADIM DOC</span>
+               <span class="result-cover-name">${p.shortName}</span>
+             </div>`
+        }
         <div class="result-meta">
           <span class="result-tag ${p.isCombo ? 'is-gold' : ''}">${p.category}</span>
           <h3>${p.name}</h3>
@@ -247,7 +252,7 @@
       <p class="result-desc">${p.result}</p>
       <div class="result-price-row">
         <span class="result-price">${nowPrice}</span>
-        ${oldPrice ? `<span class="result-price-old">${formatMoney(oldPrice)}</span>` : ''}
+        ${oldPrice ? `<span class="result-price-old">${oldPrice}</span>` : ''}
       </div>
       <div class="result-actions">
         <button type="button" class="btn ${p.isCombo ? 'btn-gold' : 'btn-primary'}" data-buy="${p.id}">Получить доступ</button>
@@ -818,8 +823,8 @@
         `).join('')}
       </div>
       <div class="result-price-row">
-        <span class="result-price">${formatMoney(getPrice(p))}</span>
-        ${getOldPrice(p) ? `<span class="result-price-old">${formatMoney(getOldPrice(p))}</span>` : ''}
+        <span class="result-price">${formatMoney(p.priceRUB, 'RUB')} / ${formatMoney(p.priceKZT, 'KZT')}</span>
+        ${p.oldPriceRUB ? `<span class="result-price-old">${formatMoney(p.oldPriceRUB, 'RUB')} / ${formatMoney(p.oldPriceKZT, 'KZT')}</span>` : ''}
       </div>
       <button type="button" class="btn ${p.isCombo ? 'btn-gold' : 'btn-primary'} btn-block btn-lg" data-buy="${p.id}">
         ${p.ctaLabel} — перейти к оплате
