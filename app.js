@@ -27,7 +27,7 @@
       secondaryLabel: 'Посмотреть содержание',
       image: 'assets/images/аптечка.jpg',
       imageAlt: 'Аптечка «Стоп Простуда»',
-      prodamusUrl: '#prodamus-kit',
+      prodamusUrl: 'https://proeducation.kz/b5aPN6/',
       kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Комплектация домашней аптечки',
@@ -59,7 +59,7 @@
       secondaryLabel: 'Посмотреть содержание',
       image: 'assets/images/гайд.jpg',
       imageAlt: 'Гайд ОРВИ и грипп — пошаговый план',
-      prodamusUrl: '#prodamus-guide',
+      prodamusUrl: 'https://proeducation.kz/ckaPNS/',
       kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Первые действия при ОРВИ и гриппе',
@@ -94,7 +94,7 @@
       secondaryLabel: 'Что входит в комплект',
       image: 'assets/images/комбо.jpg',
       imageAlt: 'КОМБО: Аптечка + ОРВИ под контролем',
-      prodamusUrl: '#prodamus-combo',
+      prodamusUrl: 'https://proeducation.kz/cpaPNX/',
       kaspiUrl: 'https://pay.kaspi.kz/pay/6ufduorv',
       items: [
         'Аптечка первой помощи (полная версия)',
