@@ -863,7 +863,7 @@
     body.innerHTML = `
       <div class="checkout-head">
         <h3 id="checkoutModalTitle">Оформление доступа</h3>
-        <p class="checkout-sub">Прямая оплата без перехода в боты. Доступ придёт на указанную почту.</p>
+        <p class="checkout-sub">${isKZ ? 'Оплата через Kaspi — быстро и без лишних шагов.' : 'Прямая оплата через Prodamus. Доступ придёт автоматически.'}</p>
       </div>
 
       <div class="checkout-order-box">
@@ -871,66 +871,66 @@
           <span class="checkout-product-name">${p.name}</span>
           <span class="checkout-price-main">${priceFormatted}</span>
         </div>
-        <div class="checkout-access-note">${p.format} · ${p.access} · Валюта: ${curr === 'KZT' ? 'тенге (₸)' : 'рубли (₽)'}</div>
+        <div class="checkout-access-note">${p.format} · ${p.access}</div>
       </div>
 
       ${showComboUpsell ? `
         <div class="checkout-combo-upsell">
           <div>
             <strong>Оформите КОМБО вместо одного файла</strong><br>
-            <span>Аптечка + Гайд вместе дешевле на ${formatMoney((isKZ ? 14800 - 11900 : 2480 - 1990), curr)}, чтобы не оплачивать материалы дважды.</span>
+            <span>Аптечка + Гайд вместе дешевле, чтобы не оплачивать материалы дважды.</span>
           </div>
           <button type="button" class="btn btn-sm btn-gold" id="switchToComboBtn">Выбрать КОМБО</button>
         </div>
       ` : ''}
 
-      <form class="checkout-form" id="checkoutForm" novalidate>
-        <div class="field-group">
-          <label>Страна и платёжная система</label>
-          <div class="pay-region-tabs" role="group" aria-label="Способ оплаты по стране">
-            <button type="button" class="pay-region-btn ${!isKZ ? 'is-active' : ''}" data-pay-region="RU">
-              <strong>Оплата для России</strong>
-              <span>Prodamus · Карта РФ / СБП (${formatMoney(p.priceRUB, 'RUB')})</span>
-            </button>
-            <button type="button" class="pay-region-btn ${isKZ ? 'is-active' : ''}" data-pay-region="KZ">
-              <strong>Оплата для Казахстана</strong>
-              <span>Kaspi Pay / Kaspi QR (${formatMoney(p.priceKZT, 'KZT')})</span>
-            </button>
-          </div>
-        </div>
+      <div class="pay-region-tabs" role="group" aria-label="Способ оплаты по стране" style="margin-bottom:16px;">
+        <button type="button" class="pay-region-btn ${!isKZ ? 'is-active' : ''}" data-pay-region="RU">
+          <strong>Россия</strong>
+          <span>Prodamus · Карта / СБП · ${formatMoney(p.priceRUB, 'RUB')}</span>
+        </button>
+        <button type="button" class="pay-region-btn ${isKZ ? 'is-active' : ''}" data-pay-region="KZ">
+          <strong>Казахстан</strong>
+          <span>Kaspi Pay / QR · ${formatMoney(p.priceKZT, 'KZT')}</span>
+        </button>
+      </div>
 
-        <div class="pay-note-box ${isKZ ? 'is-kaspi' : ''}">
-          ${isKZ
-            ? `<strong>Для оплаты из Казахстана:</strong> сумма ${formatMoney(p.priceKZT, 'KZT')}. После оплаты отправьте чек в Telegram — мы выдадим доступ.`
-            : `<strong>Для оплаты из России:</strong> сумма ${formatMoney(p.priceRUB, 'RUB')}. После оплаты доступ придёт в Telegram автоматически.`
-          }
+      ${isKZ ? `
+        <!-- КАЗАХСТАН: сразу кнопка на Kaspi, никаких полей -->
+        <div class="pay-note-box is-kaspi">
+          После оплаты напишите нам в Telegram — пришлите чек и мы отправим доступ к материалам.
           <div class="checkout-support-links">
             <a href="${PAYMENT_CONFIG.supportTelegram}" target="_blank" rel="noopener noreferrer" class="support-chip">Написать в Telegram</a>
           </div>
         </div>
-
-        <div class="checkout-fields-row">
-          <div class="field-group">
-            <label for="checkoutEmail">Telegram или WhatsApp (для доставки доступа)</label>
-            <input type="text" id="checkoutEmail" name="email" placeholder="@username или +7..." required autocomplete="off">
+        <a href="${p.kaspiUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-block" style="margin-top:8px;">
+          Перейти к оплате в Kaspi · ${priceFormatted}
+        </a>
+      ` : `
+        <!-- РОССИЯ: форма с email и телефоном для Prodamus -->
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="pay-note-box">
+            После оплаты доступ к материалам придёт автоматически на указанную почту.
           </div>
-
-          <div class="field-group">
-            <label for="checkoutPhone">Номер телефона</label>
-            <input type="tel" id="checkoutPhone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+          <div class="checkout-fields-row">
+            <div class="field-group">
+              <label for="checkoutEmail">Электронная почта (для доступа)</label>
+              <input type="email" id="checkoutEmail" name="email" placeholder="example@mail.ru" required autocomplete="email">
+            </div>
+            <div class="field-group">
+              <label for="checkoutPhone">Номер телефона</label>
+              <input type="tel" id="checkoutPhone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+            </div>
           </div>
-        </div>
-
-        <div class="form-error" id="checkoutError" hidden></div>
-
-        <button type="submit" class="btn ${p.isCombo ? 'btn-gold' : 'btn-primary'} btn-lg btn-block">
-          ${isKZ ? `Перейти к оплате в Kaspi · ${priceFormatted}` : `Оплатить через Prodamus · ${priceFormatted}`}
-        </button>
-
-        <p class="checkout-legal-note">
-          ${SVG.lock} Нажимая кнопку, вы принимаете <a href="https://vadimdoc.tilda.ws/oferta" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">оферту</a>, <a href="https://vadimdoc.tilda.ws/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">политику конфиденциальности</a> и <a href="https://vadimdoc.tilda.ws/consent" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">согласие на обработку данных</a>.
-        </p>
-      </form>
+          <div class="form-error" id="checkoutError" hidden></div>
+          <button type="submit" class="btn ${p.isCombo ? 'btn-gold' : 'btn-primary'} btn-lg btn-block">
+            Оплатить через Prodamus · ${priceFormatted}
+          </button>
+          <p class="checkout-legal-note">
+            ${SVG.lock} Нажимая кнопку, вы принимаете <a href="https://vadimdoc.tilda.ws/oferta" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">оферту</a>, <a href="https://vadimdoc.tilda.ws/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">политику конфиденциальности</a> и <a href="https://vadimdoc.tilda.ws/consent" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);font-weight:700;">согласие на обработку данных</a>.
+          </p>
+        </form>
+      `}
     `;
   }
 
